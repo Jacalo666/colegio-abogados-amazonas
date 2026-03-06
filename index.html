@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilustre Colegio de Abogados de Amazonas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --negro: #1b2631;
+            --azul: #1a5276;
+            --dorado: #d4ac0d;
+            --celeste: #2e86c1;
+            --blanco: #ffffff;
+            --gris-claro: #f0f2f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--negro); line-height: 1.6; scroll-behavior: smooth; background-color: var(--blanco); }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            background-color: var(--negro);
+            border-bottom: 3px solid var(--dorado);
+            padding: 15px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box { display: flex; align-items: center; gap: 12px; }
+        .logo-text h1 { color: var(--blanco); font-size: 1.1rem; text-transform: uppercase; margin: 0; }
+        .logo-text span { color: var(--dorado); font-size: 0.75rem; display: block; letter-spacing: 1px; }
+
+        nav ul { display: flex; list-style: none; gap: 15px; }
+        nav ul li a { color: var(--blanco); text-decoration: none; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; transition: 0.3s; }
+        nav ul li a:hover { color: var(--celeste); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 65vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(26, 82, 118, 0.6)), 
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding-top: 80px;
+        }
+        .hero h2 { font-size: 3rem; color: var(--dorado); text-transform: uppercase; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+
+        /* --- TITULOS --- */
+        section { padding: 80px 10%; }
+        .titulo-seccion { text-align: center; margin-bottom: 50px; }
+        .titulo-seccion h2 { font-size: 2.2rem; color: var(--azul); text-transform: uppercase; }
+        .raya-oro { width: 60px; height: 4px; background: var(--dorado); margin: 15px auto; }
+
+        /* --- NOSOTROS --- */
+        .nosotros { background: var(--blanco); }
+        .cards-nosotros { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { background: var(--gris-claro); padding: 30px; border-radius: 15px; text-align: center; border-bottom: 4px solid var(--azul); transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .frase-celebre { margin-top: 50px; background: var(--negro); color: white; padding: 40px; border-radius: 15px; border-left: 8px solid var(--dorado); text-align: center; }
+
+        /* --- CONSEJO DIRECTIVO (3x3) --- */
+        .consejo { background: var(--gris-claro); }
+        .grid-directorio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .miembro { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid var(--azul); transition: 0.3s; }
+        .miembro:hover { transform: translateY(-5px); border-top-color: var(--dorado); }
+        .foto-box { width: 100%; height: 320px; background: #ddd; }
+        .foto-box img { width: 100%; height: 100%; object-fit: cover; }
+        .texto-box { padding: 15px; }
+        .texto-box h4 { color: var(--azul); font-size: 1rem; margin-bottom: 5px; text-transform: uppercase; }
+        .texto-box p { color: var(--dorado); font-weight: 700; font-size: 0.8rem; }
+
+        /* --- DOCUMENTOS --- */
+        .grid-documentos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .doc-card { background: var(--gris-claro); padding: 25px; border-radius: 10px; text-align: center; border: 1px solid #ddd; }
+        .btn-descarga { background: var(--azul); color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-size: 0.8rem; display: inline-block; margin-top: 10px; font-weight: bold; }
+
+        /* --- GALERÍA --- */
+        .galeria { background: var(--gris-claro); }
+        .grid-galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .galeria-item { height: 200px; overflow: hidden; border-radius: 8px; border: 2px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .galeria-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
+        .galeria-item img:hover { transform: scale(1.1); }
+
+        /* --- BUSCADOR DE AGREMIADOS (ESTILO INTEGRADO) --- */
+        .busqueda-section { padding: 80px 10%; display: flex; flex-direction: column; align-items: center; background-color: var(--blanco); }
+        .search-card { 
+            background: var(--azul); color: white; padding: 40px; border-radius: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); width: 100%; max-width: 650px; text-align: center; margin-bottom: 30px; 
+        }
+        .search-card h2 { text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; color: var(--blanco); }
+        .search-box { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .search-box input { padding: 12px; width: 280px; border-radius: 5px; border: none; outline: none; font-family: inherit; }
+        .btn-search { background: var(--dorado); color: var(--negro); border: none; padding: 12px 25px; border-radius: 5px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .btn-search:hover { background: var(--celeste); color: white; }
+        .btn-clear { background-color: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-clear:hover { background-color: white; color: var(--azul); }
+
+        /* TABLA DE RESULTADOS */
+        .table-container { width: 100%; max-width: 1100px; overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        th { background-color: var(--azul); color: white; padding: 15px; text-align: center; font-size: 13px; border-bottom: 3px solid var(--dorado); }
+        td { padding: 12px 15px; border-bottom: 1px solid #eee; color: #333; font-size: 14px; text-align: center; }
+        tr:hover { background-color: #f9f9f9; }
+        #status { margin-top: 15px; font-weight: bold; color: white; }
+
+        /* --- CONTACTO --- */
+        .grid-contacto { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: center; }
+        .contacto-item i { font-size: 2.5rem; color: var(--dorado); margin-bottom: 15px; }
+
+        footer { background: var(--negro); color: white; padding: 40px; text-align: center; border-top: 5px solid var(--dorado); }
+
+        @media (max-width: 992px) { .grid-directorio { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .grid-directorio { grid-template-columns: 1fr; } .hero h2 { font-size: 2rem; } .search-box input { width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <i class="fas fa-balance-scale" style="color: var(--dorado); font-size: 1.8rem;"></i>
+            <div class="logo-text"><h1>ICA-Amazonas</h1><span>Justicia y Ética</span></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#consejo">Consejo</a></li>
+                <li><a href="#documentos">Documentos</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#agremiados">Agremiados</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div><h2>Bienvenidos</h2><p>ILUSTRE COLEGIO DE ABOGADOS DE AMAZONAS</p></div>
+    </section>
+
+    <section class="nosotros" id="nosotros">
+        <div class="titulo-seccion"><h2>Nuestra Institución</h2><div class="raya-oro"></div></div>
+        <div class="cards-nosotros">
+            <div class="card"><i class="fas fa-gavel"></i><h3>Misión</h3><p>Defender la justicia y el libre ejercicio de la abogacía con ética y profesionalismo.</p></div>
+            <div class="card"><i class="fas fa-eye"></i><h3>Visión</h3><p>Ser el colegio líder en integridad y excelencia jurídica en la región Amazonas.</p></div>
+            <div class="card"><i class="fas fa-shield-alt"></i><h3>Valores</h3><p>Justicia, Integridad, Transparencia y Compromiso Social.</p></div>
+        </div>
+        <div class="frase-celebre">
+            <blockquote>"Tu deber es luchar por el Derecho, pero el día que encuentres en conflicto el Derecho con la Justicia, lucha por la Justicia."</blockquote>
+            <cite>— Eduardo J. Couture</cite>
+        </div>
+    </section>
+
+    <section class="consejo" id="consejo">
+        <div class="titulo-seccion"><h2>Consejo Directivo</h2><div class="raya-oro"></div></div>
+        <div class="grid-directorio">
+            <div class="miembro"><div class="foto-box"><img src="https://via.placeholder.com/400x500?text=Decano" alt=""></div><div class="texto-box"><h4> Jorge Enrique Vásquez Bustamante</h4><p>Decano</p></div></div>
+            <div class="miembro"><div class="foto-box"><img src="https://via.placeholder.com/400x500?text=1er+Vicedecano" alt=""></div><div class="texto-box"><h4>Lourdes E. Espino Ortiz</h4><p>1er Vicedecano</p></div></div>
+            <div class="miembro"><div class="foto-box"><img src="https://via.placeholder.com/400x500?text=2do+Vicedecano" alt=""></div><div class="texto-box"><h4>Jose G. Chicoma Calderon</h4><p>2do Vicedecano</p></div></div>
+            <div class="miembro"><div class="foto-box"><img src="https://via.placeholder.com/400x500?text=Sec+Actas" alt=""></div><div class="texto-box"><h4>Augusto E. Neyra Vigo</h4><p>Secretario de Actas</p></div></div>
+            <div class="miembro"><div class="foto-box"><img src="https://via.placeholder.com/400x500?text=Sec+DDHH" alt=""></div><div class="texto-box"><h4>Jorge F. Beraun Barrantes</h4><p>Secretaria de Derechos Humanos</p></div></div>
+            <div class="miembro"><div class="foto-box"><img src="https://via.placeholder.com/400x500?text=Publicidad" alt=""></div><div class="texto-box"><h4>Victor Geronimo Montoya</h4><p>Dir. Publicidad y Biblioteca</p></div></div>
+            <div class="miembro"><div class="foto-box"><img src="https://via.placeholder.com/400x500?text=Conferencias" alt=""></div><div class="texto-box"><h4>Victo J. Del Carpio Suarez </h4><p>Director de Conferencias</p></div></div>
+            <div class="miembro"><div class="foto-box"><img src="https://via.placeholder.com/400x500?text=Etica" alt=""></div><div class="texto-box"><h4>Anghela L. Sanchez Santillan</h4><p>Director Ética Profesional</p></div></div>
+            <div class="miembro"><div class="foto-box"><img src="https://via.placeholder.com/400x500?text=Economia" alt=""></div><div class="texto-box"><h4>Nelson Muñoz Perez</h4><p>Dir. Economía y Finanzas</p></div></div>
+        </div>
+    </section>
+
+    <section class="documentos" id="documentos">
+        <div class="titulo-seccion"><h2>Documentación Oficial</h2><div class="raya-oro"></div></div>
+        <div class="grid-documentos">
+            <div class="doc-card"><h3>Estatutos</h3><a href="#" class="btn-descarga">Descargar PDF</a></div>
+            <div class="doc-card"><h3>Código de Ética</h3><a href="#" class="btn-descarga">Descargar PDF</a></div>
+            <div class="doc-card"><h3>Incorporación</h3><a href="#" class="btn-descarga">Descargar PDF</a></div>
+            <div class="doc-card"><h3>Tasas y Aranceles</h3><a href="#" class="btn-descarga">Descargar PDF</a></div>
+        </div>
+    </section>
+
+    <section class="galeria" id="galeria">
+        <div class="titulo-seccion"><h2>Galería</h2><div class="raya-oro"></div></div>
+        <div class="grid-galeria">
+            <div class="galeria-item"><img src="https://via.placeholder.com/500x350?text=Evento+1" alt=""></div>
+            <div class="galeria-item"><img src="https://via.placeholder.com/500x350?text=Sede+Institucional" alt=""></div>
+            <div class="galeria-item"><img src="https://via.placeholder.com/500x350?text=Juramentación" alt=""></div>
+            <div class="galeria-item"><img src="https://via.placeholder.com/500x350?text=Sesión+Solemne" alt=""></div>
+        </div>
+    </section>
+
+    <section class="busqueda-section" id="agremiados">
+        <div class="titulo-seccion"><h2>Consulta de Agremiados</h2><div class="raya-oro"></div></div>
+        
+        <div class="search-card">
+            <h2>Buscador de Agremiados</h2>
+            <div class="search-box">
+                <input type="text" id="dniInput" placeholder="Ingrese DNI del afiliado..." onkeypress="if(event.key === 'Enter') buscar()">
+                <button class="btn-search" onclick="buscar()">CONSULTAR</button>
+                <button class="btn-clear" onclick="limpiar()">LIMPIAR</button>
+            </div>
+            <div id="status"></div>
+        </div>
+
+        <div class="table-container" id="resultadoTabla" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DNI</th>
+                        <th>NOMBRES Y APELLIDOS</th>
+                        <th>ESTADO</th>
+                        <th>AFILIACIÓN</th>
+                        <th>VENCE</th>
+                        <th>ICAA</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTabla"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+        <div class="titulo-seccion"><h2>Contacto</h2><div class="raya-oro"></div></div>
+        <div class="grid-contacto">
+            <div class="contacto-item"><i class="fas fa-map-marker-alt"></i><h4>Sede Central</h4><p>Jr. Los Rosales Cuadra 04, Chachapoyas<br>Amazonas, Perú</p></div>
+            <div class="contacto-item"><i class="fas fa-phone"></i><h4>Teléfono</h4><p>(051) 972 753 799</p></div>
+            <div class="contacto-item"><i class="fas fa-envelope"></i><h4>Correo</h4><p>icabogados.amazonas20@gmail.com</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ilustre Colegio de Abogados de Amazonas. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbzo_OkqPMFrHUOGl0lvBrQElvzY-7C7WxkdQF5lFMZ0X46HG66eKChjd2OQeTOM1QY/exec"; 
+
+        async function buscar() {
+            const dni = document.getElementById('dniInput').value.trim();
+            const status = document.getElementById('status');
+            const tablaDiv = document.getElementById('resultadoTabla');
+            const cuerpo = document.getElementById('cuerpoTabla');
+
+            if (!dni) return alert("Por favor, ingrese un DNI");
+
+            status.innerHTML = "Buscando información...";
+            tablaDiv.style.display = "none";
+            cuerpo.innerHTML = "";
+
+            try {
+                const response = await fetch(`${URL_SCRIPT}?dni=${dni}`);
+                const data = await response.json();
+
+                if (data.length > 0) {
+                    status.innerHTML = "";
+                    tablaDiv.style.display = "block";
+                    
+                    data.forEach(item => {
+                        const formatearFecha = (valor) => {
+                            if (!valor) return "";
+                            let d = new Date(valor);
+                            if (isNaN(d.getTime())) return valor;
+                            d.setMinutes(d.getMinutes() + d.getTimezoneOffset());
+                            return d.toLocaleDateString('es-PE');
+                        };
+
+                        const fechaAfiliacion = formatearFecha(item["AFILIACIÓN"]);
+                        const fechaVence = formatearFecha(item["VENCE"]);
+
+                        cuerpo.innerHTML += `
+                            <tr>
+                                <td>${item["DNI"] || ""}</td>
+                                <td style="text-align: left; font-weight: bold;">${item["NOMBRES Y APELLIDOS"] || ""}</td>
+                                <td style="font-weight: bold; color: ${item["ESTADO"] === 'HABILITADO' ? '#27ae60' : '#c0392b'}">${item["ESTADO"] || ""}</td>
+                                <td>${fechaAfiliacion}</td>
+                                <td>${fechaVence}</td>
+                                <td>${item["ICAA"] || ""}</td>
+                            </tr>`;
+                    });
+                } else {
+                    status.innerHTML = "No se encontró ningún agremiado con ese DNI.";
+                }
+            } catch (e) {
+                status.innerHTML = "Error al conectar con la base de datos.";
+                console.error(e);
+            }
+        }
+
+        function limpiar() {
+            document.getElementById('dniInput').value = "";
+            document.getElementById('status').innerHTML = "";
+            document.getElementById('resultadoTabla').style.display = "none";
+            document.getElementById('dniInput').focus();
+        }
+    </script>
+</body>
+</html>
